@@ -4,6 +4,7 @@
 /.output
 /public/build
 /build
+/.react-router
 
 .ds_store
 .env

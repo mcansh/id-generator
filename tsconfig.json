@@ -1,5 +1,12 @@
 {
-  "include": ["env.d.ts", "**/*.ts", "**/*.tsx", "**/.server/", "**/.client/"],
+  "include": [
+    "env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/.server/",
+    "**/.client/",
+    ".react-router/types/**/*"
+  ],
   "compilerOptions": {
     "allowJs": true,
     "forceConsistentCasingInFileNames": true,
@@ -17,6 +24,8 @@
     "paths": {
       "~/*": ["./app/*"]
     },
+    "rootDirs": [".", "./.react-router/types"],
+    "types": ["@react-router/node", "vite/client"],
 
     // vite takes care of building everything
     "noEmit": true

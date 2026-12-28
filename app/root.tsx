@@ -1,5 +1,4 @@
-import type { LinksFunction, LoaderFunctionArgs } from "@vercel/remix";
-import { json } from "@vercel/remix";
+import type { LinksFunction, LoaderFunctionArgs } from "react-router";
 import {
   Links,
   Meta,
@@ -7,7 +6,7 @@ import {
   Scripts,
   ScrollRestoration,
   useRouteLoaderData,
-} from "@remix-run/react";
+} from "react-router";
 import appStylesHref from "tailwindcss/tailwind.css?url";
 
 import { canonicalHref } from "~/canonical-url";
@@ -15,9 +14,9 @@ import { canonicalHref } from "~/canonical-url";
 export let config = { runtime: "edge" };
 
 export async function loader({ request }: LoaderFunctionArgs) {
-  return json({
+  return {
     canonicalHref: canonicalHref(new URL(request.url).pathname),
-  });
+  };
 }
 
 export let links: LinksFunction = () => {
