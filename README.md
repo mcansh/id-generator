@@ -23,7 +23,7 @@ It is generally recommended to use a Git repository, because future commits will
 
 ## Development
 
-Use Node.js 20 or newer. This repo uses pnpm.
+Use Node.js 22. This repo uses pnpm.
 
 Install dependencies:
 
