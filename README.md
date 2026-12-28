@@ -4,13 +4,13 @@ Generate cuid, uuid, nanoid, and hyperid values at [id.mcan.sh](https://id.mcan.
 
 HTML pages emit a canonical URL on `https://id.mcan.sh` even when the app is served from `cuid.mcan.sh` or `cuid.logansteele.llc`. The home page description is the sentence above.
 
-## Remix starter
+## React Router
 
-- [Remix Docs](https://remix.run/docs)
+- [React Router Docs](https://reactrouter.com/home)
 
 ## Deployment
 
-After having run the `create-remix` command and selected "Vercel" as a deployment target, you only need to [import your Git repository](https://vercel.com/new) into Vercel, and it will be deployed.
+Import your Git repository into [Vercel](https://vercel.com/new). Vercel detects the React Router app and deploys it.
 
 If you'd like to avoid using a Git repository, you can also deploy the directory by running [Vercel CLI](https://vercel.com/cli):
 
@@ -23,18 +23,26 @@ It is generally recommended to use a Git repository, because future commits will
 
 ## Development
 
-To run your Remix app locally, make sure your project's local dependencies are installed:
+Use Node.js 20 or newer. This repo uses pnpm.
+
+Install dependencies:
 
 ```sh
-npm install
+pnpm install
 ```
 
-Afterwards, start the Remix development server like so:
+Start the development server:
 
 ```sh
-npm run dev
+pnpm dev
 ```
 
-Open up [http://localhost:3000](http://localhost:3000) and you should be ready to go!
+Open [http://localhost:5173](http://localhost:5173).
 
-If you're used to using the `vercel dev` command provided by [Vercel CLI](https://vercel.com/cli) instead, you can also use that, but it's not needed.
+Other scripts:
+
+```sh
+pnpm build
+pnpm typecheck
+pnpm lint
+```

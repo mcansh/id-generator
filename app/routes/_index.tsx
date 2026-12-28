@@ -1,7 +1,5 @@
-import type { LoaderFunctionArgs } from "@vercel/remix";
-import { json } from "@vercel/remix";
-import type { MetaFunction } from "@remix-run/react";
-import { Form, useLoaderData } from "@remix-run/react";
+import type { LoaderFunctionArgs, MetaFunction } from "react-router";
+import { Form, useLoaderData } from "react-router";
 import { copyToClipboard } from "copy-lite";
 
 import {
@@ -31,25 +29,25 @@ export async function loader({ request }: LoaderFunctionArgs) {
   let result = schema.safeParse({ type, count });
 
   if (!result.success) {
-    let errors = result.error.formErrors.fieldErrors;
+    let errors = result.error.flatten().fieldErrors;
     console.log(errors);
-    return json({
+    return {
       errors,
       idTypes,
       ids: [] as string[],
       type: null,
       count: null,
-    });
+    };
   }
 
   let ids = generateIds(result.data.type, result.data.count);
 
-  return json({
+  return {
     ...result.data,
     ids,
     idTypes,
     errors: { type: [] as string[], count: [] as string[] },
-  });
+  };
 }
 
 export default function IndexPage() {
